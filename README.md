@@ -1,92 +1,59 @@
-# Darkly
+# Darkly – Write-up du projet (École 42)
 
-<p align="center">
-  <img src="https://img.shields.io/badge/42-Darkly-111111?style=for-the-badge" alt="42 Darkly">
-  <img src="https://img.shields.io/badge/Status-14%2F14%20labs%20documented-2ea44f?style=for-the-badge" alt="Status 14/14">
-  <img src="https://img.shields.io/badge/Focus-Web%20Application%20Security-0366d6?style=for-the-badge" alt="Web Application Security">
-</p>
+## 🎯 Présentation du projet
 
-<p align="center">
-  A practical security notebook for the 42 <code>Darkly</code> project.<br>
-  Each lab captures how the flag was found and how the vulnerability should be fixed.
-</p>
+**Darkly** est un projet de l’école 42 orienté sécurité applicative.
+L’objectif est d’auditer une application web volontairement vulnérable afin d’identifier, comprendre et exploiter différentes failles de sécurité courantes.
 
----
+Le projet se place du point de vue d’un attaquant (pentest) mais avec une finalité **pédagogique** :
+apprendre à reconnaître les vulnérabilités web, comprendre leurs impacts réels et savoir comment les corriger côté serveur.
 
-## Project overview
-
-This repository contains **14 web security labs** (from `00` to `13`), each focused on one vulnerability class.
-
-For every lab, you will find:
-- a step-by-step write-up in `Resources/README.md`
-- supporting artifacts (screenshots, scripts, payloads)
-- the final `flag`
-
-The documentation style is consistent: **how to exploit** and **how to prevent**.
+Chaque faille exploitée permet d’obtenir un **flag**, servant de validation de la compréhension de la vulnérabilité.
 
 ---
 
-## Lab index
+## 🧩 Contenu du dépôt
 
-| # | Vulnerability |
-|---|---|
-| 00 | Récupération du mot de passe
-| 01 | Modifier valeur d'un select
-| 02 | Cookie I_am_admin
-| 03 | Feedback injection xss
-| 04 | Redirection réseaux sociaux footer
-| 05 | Page media XSS via `src`
-| 06 | Path Traversal avec le paramètre `page`
-| 07 | Accès admin via énumération + fuite
-| 08 | Brute force sur la page de login
-| 09 | Divulgation d'informations
-| 10 | SQL Injection (UNION) sur la page `member`
-| 11 | 11 - SQL Injection (UNION) via table `list_images`
-| 12 | 12 - Bypass de contrôle via `Referer` + `User-Agent`
-| 13 | 13 – Contournement du téléchargement via une usurpation de type MIME
+Ce dépôt regroupe un README par vulnérabilité identifiée sur Darkly.  
+Chaque fichier explique :
+- **où se trouve la faille**,  
+- **comment l’exploiter**,  
+- **pourquoi elle existe**,  
+- **comment l’éviter en conditions réelles**.
 
----
-
-## Repository layout
-
-```text
-darkly/
-├── 00-information-disclosure/
-│   ├── Resources/
-│   │   ├── README.md
-│   │   └── ...
-│   └── flag
-├── ...
-└── 13-insecure-file-upload-MIME/
-    ├── Resources/
-    │   ├── README.md
-    │   └── script.php
-    └── flag
-```
+Les failles couvrent notamment :
+- mauvaises validations côté serveur,
+- confiance excessive dans le client (HTML, cookies, headers),
+- injections (SQL, XSS),
+- mauvaise configuration serveur,
+- divulgation d’informations,
+- contrôles d’accès faibles,
+- sécurité des uploads.
 
 ---
 
-## How to use this repository
+## 📚 Index des failles
 
-1. Start from lab `00` and progress in order.
-2. Read `Resources/README.md` for exploitation steps and reasoning.
-3. Review the **how to avoid** section to map each issue to defensive practices.
-4. Reproduce only in authorized environments (CTF/lab setups).
+| ID | Titre |
+|----|-------|
+| 00 | Récupération du mot de passe |
+| 01 | Modifier la valeur d’un select |
+| 02 | Cookie `I_am_admin` |
+| 03 | Feedback – Injection XSS |
+| 04 | Redirection réseaux sociaux (footer) |
+| 05 | Page media – XSS via `src` |
+| 06 | Path Traversal avec le paramètre `page` |
+| 07 | Accès admin via énumération + fuite |
+| 08 | Brute force sur la page de login |
+| 09 | Divulgation d’informations |
+| 10 | SQL Injection (UNION) sur la page `member` |
+| 11 | SQL Injection (UNION) via la table `list_images` |
+| 12 | Bypass de contrôle via `Referer` + `User-Agent` |
+| 13 | Contournement de l’upload via usurpation de type MIME |
 
 ---
 
-## Security themes covered
+## ⚠️ Disclaimer
 
-- Trust boundaries (never trust client input)
-- Access control weaknesses
-- Injection vulnerabilities (XSS, SQLi)
-- File system exposure (path traversal, hidden resources)
-- Authentication hardening (brute-force resistance)
-- Upload validation and execution safety
-
----
-
-## Disclaimer
-
-This repository is for **educational use** and defensive security training.
-Do not apply these techniques against systems without explicit permission.
+Ce projet est réalisé **uniquement à des fins éducatives** dans le cadre du cursus de l’école 42.  
+Toute exploitation de vulnérabilités sur des systèmes réels sans autorisation est illégale.
